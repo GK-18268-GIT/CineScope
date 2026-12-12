@@ -1,38 +1,33 @@
-import {
-    Table,
-    TableBody,
-    TableCaption,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow
-} from "@/components/ui/table"
+import { searchMovies } from "@/actions/movies"
+import MovieTable from "./movie-table"
 
-export default function MovieData() {
-    return (
-        <div>
-            <Table>
-                <TableCaption>A list of your recent invoices.</TableCaption>
+export default async function MovieData() {
+    const { data, success } = await searchMovies();
 
-                <TableHeader>
-                    <TableRow>
-                        <TableHead className="w-25">Invoice</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>Method</TableHead>
-                        <TableHead className="text-right">Amount</TableHead>
-                    </TableRow>
-                </TableHeader>
+    if(!success || !data) {
+        return (
+            <div className="flex items-center justify-center h-full">
+                <div>No movies found  in the database</div>
+            </div>
+        )
+    }
 
-                <TableBody>
-                    <TableRow>
-                        <TableCell className="font-medium">INV001</TableCell>
-                        <TableCell>Paid</TableCell>
-                        <TableCell>Credit Card</TableCell>
-                        <TableCell className="text-right">$250.00</TableCell>
-                    </TableRow>
-                </TableBody>
+    const refineMovies = data.map((movie) => ({
+        id: movie._id.toString(),
+        title: movie.title,
+        year: movie.year,
+        plot: movie.plot,
+        rated: movie.rated ?? "N/A",
+        runtime: movie.runtime,
+        genres: movie.genres,
+        status: movie.status ?? "Published",
+        poster: movie.poster,
+        backdrop: movie.backdrop,
+        directors: movie.directors,
+        imdb: movie.imdb,
+        rating: movie.rating,
+    }));
 
-            </Table>
-        </div>
-    )
+    return <MovieTable movies={refineMovies} />
+
 }
