@@ -17,3 +17,18 @@ export interface MovieActionResponse {
     message: string;
     success: boolean;
 }
+
+export interface AddMovieRequest {
+    title: FormDataEntryValue;
+    year: FormDataEntryValue | number;
+    directors: FormDataEntryValue[];
+    genres: FormDataEntryValue[];
+    imdb: {rating: number};
+    rated: FormDataEntryValue;
+    runtime: FormDataEntryValue | number;
+    plot: FormDataEntryValue;
+    poster: FormDataEntryValue;
+    backdrop: FormDataEntryValue;
+    status: FormDataEntryValue;
+    lastUpdate: FormDataEntryValue;
+}
